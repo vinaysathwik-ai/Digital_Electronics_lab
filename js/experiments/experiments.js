@@ -771,7 +771,7 @@ const EXPERIMENTS = [
       { id: 0, label: '1Y (LED 0)', ledIndex: 0 }
     ],
     truthTable: {
-      headers: ['S1', 'S0', 'Selected Input', 'Expected 1Y'],
+      headers: ['S0 (A)', 'S1 (B)', 'C0', 'C1', 'C2', 'C3', 'Expected 1Y'],
       rows: [
         { inputs: [0, 0, 1, 0, 0, 0], outputs: [1] },
         { inputs: [0, 0, 0, 0, 0, 0], outputs: [0] },
@@ -830,7 +830,7 @@ const EXPERIMENTS = [
       { id: 3, label: '1Y3 (LED 3)', ledIndex: 3 }
     ],
     truthTable: {
-      headers: ['1B', '1A', '1Y0', '1Y1', '1Y2', '1Y3'],
+      headers: ['1A', '1B', '1Y0', '1Y1', '1Y2', '1Y3'],
       rows: [
         { inputs: [0, 0], outputs: [0, 1, 1, 1] },
         { inputs: [1, 0], outputs: [1, 0, 1, 1] },
@@ -892,7 +892,7 @@ const EXPERIMENTS = [
       { id: 7, label: 'Y7 (LED 7)', ledIndex: 7 }
     ],
     truthTable: {
-      headers: ['C', 'B', 'A', 'Y0', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7'],
+      headers: ['A', 'B', 'C', 'Y0', 'Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7'],
       rows: [
         { inputs: [0, 0, 0], outputs: [0, 1, 1, 1, 1, 1, 1, 1] },
         { inputs: [1, 0, 0], outputs: [1, 0, 1, 1, 1, 1, 1, 1] },
@@ -1040,7 +1040,7 @@ const EXPERIMENTS = [
       { id: 2, label: 'A < B (LED 2)', ledIndex: 2 }
     ],
     truthTable: {
-      headers: ['A3..A0', 'B3..B0', 'A > B', 'A = B', 'A < B'],
+      headers: ['A0', 'A1', 'A2', 'A3', 'B0', 'B1', 'B2', 'B3', 'A > B', 'A = B', 'A < B'],
       rows: [
         { inputs: [0, 0, 0, 0, 0, 0, 0, 0], outputs: [0, 1, 0] },
         { inputs: [1, 0, 0, 0, 0, 0, 0, 0], outputs: [1, 0, 0] },
@@ -1110,7 +1110,7 @@ const EXPERIMENTS = [
       { id: 1, label: "Q' (LED 1)",  ledIndex: 1 }
     ],
     truthTable: {
-      headers: ["S'", "R'", 'Q', "Q'", 'State'],
+      headers: ["S'", "R'", 'Q', "Q'"],
       rows: [
         { inputs: [0, 1], outputs: [1, 0] },  // Set: Q=1, Q'=0
         { inputs: [1, 0], outputs: [0, 1] },  // Reset: Q=0, Q'=1
@@ -1224,10 +1224,10 @@ const EXPERIMENTS = [
       '3. Connect Pin 2 (1PRE) and Pin 3 (1CLR) to +5V (Vcc) — both inactive HIGH.',
       '4. CLOCK (CLK): Connect Function Generator (+) to Pin 1 (1CLK) and Function Generator (−) to GND.',
       '   Function Generator Settings: Frequency = 100 Hz, Amplitude = 5V p-p, DC Offset = 2.48V, Waveform = Square.',
-      '   In the simulator: Connect SW 0 to Pin 1 (1CLK).',
+      '   In the simulator: Connect FG_POS to Pin 1 (1CLK) and FG_NEG to GND (or SW 0 to Pin 1).',
       '5. Connect Switch 1 (J input) to Pin 4 (1J).',
-      '6. Connect Switch 2 (K input) to Pin 8 (1K).',
-      '7. Connect Pin 6 (1Q) to LED 0 and Pin 7 (1Q\') to LED 1.',
+      '6. Connect Switch 2 (K input) to Pin 16 (1K).',
+      '7. Connect Pin 15 (1Q) to LED 0 and Pin 14 (1Q\') to LED 1.',
       '8. Verify all four JK combinations (00, 01, 10, 11) while clocking.'
     ],
     requiredICs: ['7476'],
@@ -1327,7 +1327,7 @@ const EXPERIMENTS = [
       { id: 1, label: "Q' (LED 1)", ledIndex: 1 }
     ],
     truthTable: {
-      headers: ['CLK', 'J (tied 1)', 'K (tied 1)', 'Q (next)', "Q' (next)"],
+      headers: ['CLK', 'Q (next)', "Q' (next)"],
       rows: [
         { inputs: [1], outputs: [1, 0] },  // Toggle: 0→1
         { inputs: [1], outputs: [0, 1] },  // Toggle: 1→0
@@ -1555,12 +1555,12 @@ const EXPERIMENTS = [
       '2. Connect Pin 5 to VCC and Pin 13 to GND for both 7476 ICs.',
       '3. Connect Pin 14 to VCC and Pin 7 to GND for IC 7408.',
       '4. All PRE and CLR pins of all JK FFs connect to +5V (inactive HIGH).',
-      '5. CLOCK: Connect Function Generator (+) to Pin 1 (1CLK) of IC1-7476, Pin 15 (2CLK) of IC1-7476, and Pin 1 (1CLK) of IC2-7476. Connect Function Generator (−) to GND.',
+      '5. CLOCK: Connect Function Generator (+) to Pin 1 (1CLK) of IC1-7476, Pin 6 (2CLK) of IC1-7476, and Pin 1 (1CLK) of IC2-7476. Connect Function Generator (−) to GND.',
       '   Function Generator Settings: Frequency = 1 Hz, Amplitude = 5V p-p, DC Offset = 2V, Waveform = Square.',
-      '   In the simulator: Connect SW 0 to all three CLK pins.',
-      '6. FF-A (IC1 FF1): J=K=Vcc. QA = Pin 6. CLK = Pin 1.',
-      '7. FF-B (IC1 FF2): J=K=QA (Pin 6 of FF-A → Pin 11 and Pin 12 of IC1). QB = Pin 9. CLK = Pin 15.',
-      '8. For FF-C (IC2 FF1): J=K = AND(QA,QB). Connect QA (IC1 P6) → AND Gate Pin1, QB (IC1 P9) → AND Gate Pin2. AND output (Pin3) → IC2 J (Pin4) and IC2 K (Pin8).',
+      '   In the simulator: Connect FG_POS to all three CLK pins and FG_NEG to GND.',
+      '6. FF-A (IC1 FF1): J=K=Vcc (Pin 4, Pin 16). QA = Pin 15. CLK = Pin 1.',
+      '7. FF-B (IC1 FF2): J=K=QA (Pin 15 of FF-A → Pin 9 and Pin 12 of IC1). QB = Pin 11. CLK = Pin 6.',
+      '8. For FF-C (IC2 FF1): J=K = AND(QA,QB). Connect QA (IC1 P15) → AND Gate Pin1, QB (IC1 P11) → AND Gate Pin2. AND output (Pin3) → IC2 1J (Pin4) and IC2 1K (Pin16).',
       '9. Connect QA→LED0, QB→LED1, QC→LED2.',
       '10. Apply clock pulses; counter should count 000→001→010→011→100→101→110→111→000.'
     ],
@@ -1663,7 +1663,7 @@ const EXPERIMENTS = [
       '5. For BCD counting: Connect QA (Pin 12) → CKB (Pin 1) externally.',
       '6. CLOCK: Connect Function Generator (+) to Pin 14 (CKA) and Function Generator (−) to GND.',
       '   Function Generator Settings: Frequency = 1 Hz, Amplitude = 5V p-p, DC Offset = 2V, Waveform = Square.',
-      '   In the simulator: Connect SW 0 to Pin 14 (CKA).',
+      '   In the simulator: Connect FG_POS to Pin 14 (CKA) and FG_NEG to GND.',
       '7. Connect QA (Pin 12) → LED 0, QB (Pin 9) → LED 1, QC (Pin 8) → LED 2, QD (Pin 11) → LED 3.',
       '8. Apply clock pulses and record the BCD outputs for each clock cycle (0000 to 1001 then reset).'
     ],
@@ -1689,7 +1689,7 @@ const EXPERIMENTS = [
       { id: 3, label: 'QD (LED 3)', ledIndex: 3 }
     ],
     truthTable: {
-      headers: ['CLK Pulse', 'QA', 'QB', 'QC', 'QD', 'Decimal'],
+      headers: ['CLK Pulse', 'QA', 'QB', 'QC', 'QD'],
       rows: [
         { inputs: [0], outputs: [0, 0, 0, 0] },
         { inputs: [1], outputs: [1, 0, 0, 0] },
@@ -1925,7 +1925,7 @@ const EXPERIMENTS = [
       { id: 3, label: 'QD / Serial Out (LED 3)', ledIndex: 3 }
     ],
     truthTable: {
-      headers: ['Mode', 'A', 'B', 'C', 'D', 'QA', 'QB', 'QC', 'QD'],
+      headers: ['CLK', 'Mode', 'A', 'B', 'C', 'D', 'QA', 'QB', 'QC', 'QD'],
       rows: [
         { inputs: [1, 1, 1, 0, 1, 1], outputs: [1, 0, 1, 1] },  // Load phase
         { inputs: [1, 0, 0, 0, 0, 0], outputs: [0, 1, 0, 1] },  // Shift 1 (QD=1)
@@ -2007,7 +2007,7 @@ const EXPERIMENTS = [
       { id: 3, label: 'QD (LED 3)', ledIndex: 3 }
     ],
     truthTable: {
-      headers: ['A', 'B', 'C', 'D', 'QA', 'QB', 'QC', 'QD'],
+      headers: ['CLK2', 'A', 'B', 'C', 'D', 'QA', 'QB', 'QC', 'QD'],
       rows: [
         { inputs: [1, 1, 0, 1, 1], outputs: [1, 0, 1, 1] },
         { inputs: [1, 0, 1, 0, 0], outputs: [0, 1, 0, 0] },

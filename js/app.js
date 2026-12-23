@@ -146,6 +146,9 @@ class TrainerApp {
     if (exp.defaultSockets) {
       for (const ds of exp.defaultSockets) {
         this.engine.installIC(ds.socketId, ds.partNumber);
+        if (exp.initialState && exp.initialState[ds.socketId]) {
+          this.engine.sockets[ds.socketId].state = { ...exp.initialState[ds.socketId] };
+        }
       }
     }
 
@@ -165,6 +168,9 @@ class TrainerApp {
     // Ensure sockets have the required ICs
     for (const ds of this.currentExp.defaultSockets) {
       this.engine.installIC(ds.socketId, ds.partNumber);
+      if (this.currentExp.initialState && this.currentExp.initialState[ds.socketId]) {
+        this.engine.sockets[ds.socketId].state = { ...this.currentExp.initialState[ds.socketId] };
+      }
     }
     this.boardView.renderSockets();
 

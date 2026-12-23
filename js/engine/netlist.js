@@ -28,6 +28,7 @@ class NetlistEngine {
     this.fgValue = 0; // Function Generator TTL output level (0=LOW, 1=HIGH)
     this.wireIdCounter = 1;
     this.listeners = [];
+    this.lastIcOutputs = {};
   }
 
   onChange(callback) {
@@ -80,7 +81,22 @@ class NetlistEngine {
 
   clearWires() {
     this.wires = [];
+    this.lastIcOutputs = {};
     this.notify();
+  }
+
+  _clearSocketCache(socketId) {
+    if (this.lastIcOutputs) {
+      const prefix = `IC_${socketId}_P`;
+      for (const key of Object.keys(this.lastIcOutputs)) {
+        if (key.startsWith(prefix)) {
+          delete this.lastIcOutputs[key];
+        }
+      }
+    }
+    if (this.sockets[socketId]) {
+      this.sockets[socketId].state = {};
+    }
   }
 
   installIC(socketId, partNumber) {
@@ -88,6 +104,7 @@ class NetlistEngine {
     const defs = typeof IC_DEFINITIONS !== 'undefined' ? IC_DEFINITIONS : IC_DEFS;
     const def = defs ? defs[partNumber] : null;
     if (!def) return false;
+    this._clearSocketCache(socketId);
     this.sockets[socketId].ic = {
       partNumber,
       def
@@ -101,6 +118,7 @@ class NetlistEngine {
     // Remove wires connected to this IC's pins
     const prefix = `IC_${socketId}_P`;
     this.wires = this.wires.filter(w => !w.from.startsWith(prefix) && !w.to.startsWith(prefix));
+    this._clearSocketCache(socketId);
     this.sockets[socketId].ic = null;
     this.notify();
     return true;

@@ -571,6 +571,16 @@ const IC_DEFINITIONS = {
     },
     evaluate: (pinValues, state, options = {}) => {
       state = state || {};
+      if (state.q1 === undefined) state.q1 = 0;
+      if (state.q2 === undefined) state.q2 = 0;
+      if (options.prePass) {
+        return {
+          5: state.q1,
+          6: state.q1 === 1 ? 0 : 1,
+          9: state.q2,
+          8: state.q2 === 1 ? 0 : 1
+        };
+      }
       const outputs = {};
       const isFirstPass = (options.pass === 0 || options.pass === undefined);
 
@@ -664,6 +674,16 @@ const IC_DEFINITIONS = {
     },
     evaluate: (pinValues, state, options = {}) => {
       state = state || {};
+      if (state.q1 === undefined) state.q1 = 0;
+      if (state.q2 === undefined) state.q2 = 0;
+      if (options.prePass) {
+        return {
+          15: state.q1,
+          14: state.q1 === 1 ? 0 : 1,
+          11: state.q2,
+          10: state.q2 === 1 ? 0 : 1
+        };
+      }
       const outputs = {};
       const isFirstPass = (options.pass === 0 || options.pass === undefined);
 
@@ -771,6 +791,15 @@ const IC_DEFINITIONS = {
     },
     evaluate: (pinValues, state, options = {}) => {
       state = state || {};
+      if (options.prePass) {
+        const cnt = state.count || 0;
+        return {
+          12: (cnt & 1) ? 1 : 0,
+          9:  (cnt & 2) ? 1 : 0,
+          8:  (cnt & 4) ? 1 : 0,
+          11: (cnt & 8) ? 1 : 0
+        };
+      }
       const outputs = {};
       const isFirstPass = (options.pass === 0 || options.pass === undefined);
 
@@ -797,7 +826,7 @@ const IC_DEFINITIONS = {
             // rowIdx 0 is initial state (0), count advances on subsequent rows
             if (options.rowIdx > 0) shouldCount = true;
           }
-        } else if (clka === 1 && state.lastClk !== 1) {
+        } else if (clka === 1 && state.lastClk === 0) {
           shouldCount = true;
         }
 
@@ -843,6 +872,15 @@ const IC_DEFINITIONS = {
     },
     evaluate: (pinValues, state, options = {}) => {
       state = state || {};
+      if (state.reg === undefined) state.reg = [0, 0, 0, 0]; // [QA, QB, QC, QD]
+      if (options.prePass) {
+        return {
+          13: state.reg[0],
+          12: state.reg[1],
+          11: state.reg[2],
+          10: state.reg[3]
+        };
+      }
       const outputs = {};
       const isFirstPass = (options.pass === 0 || options.pass === undefined);
 
@@ -863,7 +901,7 @@ const IC_DEFINITIONS = {
           }
         } else {
           const activeClk = (mode === 1) ? clk2 : clk1;
-          if (activeClk === 1 && state.lastClk !== 1) {
+          if (activeClk === 1 && state.lastClk === 0) {
             shouldStep = true;
           }
         }

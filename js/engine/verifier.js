@@ -143,6 +143,7 @@ class LabVerifier {
 
     // 5. Truth Table Verification across all test vectors using discovered physical components
     const savedSwitches = [...this.engine.switches];
+    const savedFgValue = this.engine.fgValue;
     let allRowsPassed = false;
     let bestRowResults = [];
     let matchedMapping = null;
@@ -219,8 +220,9 @@ class LabVerifier {
         }
       }
     } finally {
-      // Restore original switch state
+      // Restore original switch and function generator state
       this.engine.switches = savedSwitches;
+      this.engine.fgValue = savedFgValue;
       this.engine.simulate();
     }
 
